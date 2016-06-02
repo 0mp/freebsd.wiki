@@ -4,9 +4,13 @@
 
 ## Tutorial
 
-1. Get the FreeBSD source code. 
+1. Get the FreeBSD source code. I'll call the root directory of our local source code copy `freebsdsrc/`.
 
-2. Go to the directory with the source code. Let's call it `freebsdsrc/`.
+        git clone https://github.com/freebsd/freebsd freebsdsrc
+
+2. Go to the directory with the source code. 
+
+        cd freebsdsrc
 
 3. Go to the directory with the kernel's source code.
 
