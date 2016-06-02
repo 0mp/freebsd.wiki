@@ -39,3 +39,8 @@ events.
 4. FreeBSD seems to ignore the `audit_uevents.h` file since I cannot find it
 in the `sys/bsm` directory. Actually, it doesn't seem to be an important file
 to FreeBSD anyway.
+
+## Linux Audit message fields' names
+
+- https://github.com/linux-audit/audit-userspace/blob/56185a773fb155d1aeb27432d3c33ef1c5b605b9/lib/msg_typetab.h
+- https://github.com/linux-audit/audit-userspace/blob/56185a773fb155d1aeb27432d3c33ef1c5b605b9/lib/gen_tables.c#L78-L83
