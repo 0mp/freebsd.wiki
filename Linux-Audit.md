@@ -7,6 +7,8 @@
 * http://people.redhat.com/sgrubb/audit/
 * http://linux-audit.com/
 * [Red Hat documentation about system auditing.](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Security_Guide/chap-system_auditing.html)
+* [Understanding audit log files.](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security_Guide/sec-Understanding_Audit_Log_Files.html)
+* [Audit event fields.](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security_Guide/app-Audit_Reference.html)
 
 ## Names of the message fields
 
