@@ -99,7 +99,7 @@ The trail of that command might look like this:
 | Linux Audit field | mapped to | notes |
 |---|---|---|
 |`type=CWD`| | |
-|`msg=audit(1364481363.243:24287):`| | |
+|`msg=audit(1364481363.243:24287)`| | |
 |`cwd="/home/shadowman"`| | |
 
 ### `type=PATH`
@@ -107,7 +107,7 @@ The trail of that command might look like this:
 | Linux Audit field | mapped to | notes |
 |---|---|---|
 |`type=PATH`| | |
-|`msg=audit(1364481363.243:24287):`| | |
+|`msg=audit(1364481363.243:24287)`| | |
 |`item=0`| | |
 |`name="/etc/ssh/sshd_config"`| | |
 |`inode=409248`| | |
