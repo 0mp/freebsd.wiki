@@ -4,31 +4,31 @@
 
 ## Tutorial
 
-Get the FreeBSD source code. 
+1. Get the FreeBSD source code. 
 
-Go to the directory with the source code. Let's call it `freebsdsrc/`.
+2. Go to the directory with the source code. Let's call it `freebsdsrc/`.
 
-Go to the directory with the kernel's source code.
+3. Go to the directory with the kernel's source code.
 
-    cd sys/i386/conf
+        cd sys/i386/conf
 
-Get a copy of the **GENERIC** kernel (I'll call my copy _UFFIE_). It will be the base for our customisations.
+4. Get a copy of the **GENERIC** kernel (I'll call my copy _UFFIE_). It will be the base for our customisations.
 
-    cp GENERIC UFFIE
+        cp GENERIC UFFIE
 
-Get the number of the processors you have. ([Source][ncpu].)
+5. Get the number of the processors you have. ([Source][ncpu].)
 
-    sysctl hw.model hw.machine hw.ncpu
+        sysctl hw.model hw.machine hw.ncpu
 
-I got 
+ I got 
 
-> `hw.ncpu: 1`
+ > `hw.ncpu: 1`
 
-Go to the `freebsdsrc/` directory and run:
+6. Go to the `freebsdsrc/` directory and run:
 
-    make -j<ncpu> buildworld KERNCONF=UFFIE -DNO_CLEAN
+        make -j<ncpu> buildworld KERNCONF=UFFIE -DNO_CLEAN
 
-This command might take an hour or two.
+ This command might take an hour or two.
 
 ## Resources
 
