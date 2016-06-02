@@ -66,9 +66,9 @@ The trail of that command might look like this:
 | Linux Audit field | mapped to | notes |
 |---|---|---|
 |`type=SYSCALL`|  | Every `type` should be mapped to a token. |
-|`msg=audit(1364481363.243:24287)`| | This might be mapped to the Seq token. |
-|`arch=c000003e`| | |
-|`syscall=2`| | |
+|`msg=audit(1364481363.243:24287)`| | The ID might be mapped to the __seq__ token and the time stamp can stored in the __header__ token. |
+|`arch=c000003e`| | Create a new event to save this information. |
+|`syscall=2`| | Consult the Linux Syscall Table. |
 |`success=no`| | |
 |`exit=-13`| | |
 |`a0=7fffd19c5592`| | |
@@ -117,3 +117,9 @@ The trail of that command might look like this:
 |`ogid=0`| | |
 |`rdev=00:00`| | |
 |`obj=system_u:object_r:etc_t:s0`| | |
+
+### Understanding audit events
+
+The format of the events in the `/etc/security/audit_event` is
+_number:name:description:flags_.
+
