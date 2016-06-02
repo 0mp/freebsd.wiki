@@ -1,6 +1,6 @@
 ## Assumptions
 
-- I use an ancient laptop Hasee Q540S with FreeBSD 10.3 i386 installed.
+- I use an ancient Hasee Q540S 32-bit laptop with FreeBSD 10.3 i386 installed.
 
 ## Tutorial
 
