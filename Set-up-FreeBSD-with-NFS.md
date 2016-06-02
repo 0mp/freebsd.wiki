@@ -4,15 +4,15 @@
 
 ## Tutorial
 
-Get the FreeBSD source code.
+Get the FreeBSD source code. 
 
-Go to the directory with the source code.
+Go to the directory with the source code. Let's call it `freebsdsrc/`.
 
 Go to the directory with the kernel's source code.
 
     cd sys/i386/conf
 
-Get a copy of the **GENERIC** kernel. It will be the base for our customisations.
+Get a copy of the **GENERIC** kernel (I'll call my copy _UFFIE_). It will be the base for our customisations.
 
     cp GENERIC UFFIE
 
@@ -24,12 +24,14 @@ I got
 
 > `hw.ncpu: 1`
 
-This is the number we 
+Go to the `freebsdsrc/` directory and run:
+
+    make -j<ncpu> buildworld KERNCONF=UFFIE -DNO_CLEAN
 
 ## Resources
 
-* [FreeBSD diskless on VirtualBox](http://oshogbo.vexillium.org/blog/28/)
-* [FreeBSD Development for Smarties: The quest for a better kernel development environment](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
+* [FreeBSD diskless on VirtualBox.](http://oshogbo.vexillium.org/blog/28/)
+* [FreeBSD Development for Smarties: The quest for a better kernel development environment.](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
 
 
 [ncpu]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
