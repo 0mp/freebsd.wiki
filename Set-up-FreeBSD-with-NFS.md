@@ -28,6 +28,8 @@ Go to the `freebsdsrc/` directory and run:
 
     make -j<ncpu> buildworld KERNCONF=UFFIE -DNO_CLEAN
 
+This command might take an hour or two.
+
 ## Resources
 
 * [FreeBSD diskless on VirtualBox.](http://oshogbo.vexillium.org/blog/28/)
