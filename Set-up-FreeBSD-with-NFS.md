@@ -4,13 +4,32 @@
 
 ## Tutorial
 
-1. Get the FreeBSD source code.
-2. Go to the directory with the source code.
-3. Go to the directory with the kernel's source code.
+Get the FreeBSD source code.
+
+Go to the directory with the source code.
+
+Go to the directory with the kernel's source code.
 
     cd sys/i386/conf
 
-4. Get a copy of the GENERIC kernel. It will be the base for our customisations.
+Get a copy of the **GENERIC** kernel. It will be the base for our customisations.
 
     cp GENERIC UFFIE
 
+Get the number of the processors you have. ([Source][ncpu].)
+
+    sysctl hw.model hw.machine hw.ncpu
+
+I got 
+
+> `hw.ncpu: 1`
+
+This is the number we 
+
+## Resources
+
+* [FreeBSD diskless on VirtualBox](http://oshogbo.vexillium.org/blog/28/)
+* [FreeBSD Development for Smarties: The quest for a better kernel development environment](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
+
+
+[ncpu]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
