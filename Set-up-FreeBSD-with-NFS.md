@@ -32,13 +32,15 @@
 
       export $NUMBER_OF_PROCESSORS=$(sysctl hw.ncpu | tr -d 'a-z.: ')
 
-6. Go to the `freebsdsrc/` directory and run:
+6. Go to the `freebsdsrc/` directory and build the world:
 
         sudo make -j$NUMBER_OF_PROCESSORS buildworld KERNCONF=UFFIE -DNO_CLEAN
 
- This command ran 8h on my ancient laptop. Now it is time to build the kernel:
+ This command ran 8h on my ancient laptop. 
 
-      sudo make -j$NUMBER_OF_PROCCESORS buildkernel KERNCONF=UFFIE -DNO_CLEAN  
+7. Now it is time to build the kernel:
+
+        sudo make -j$NUMBER_OF_PROCCESORS buildkernel KERNCONF=UFFIE -DNO_CLEAN  
 
 ## Resources
 
