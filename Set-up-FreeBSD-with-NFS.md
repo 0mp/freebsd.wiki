@@ -22,7 +22,7 @@
 
 5. Get the number of the processors you have. ([Source][ncpu].)
 
-        sysctl hw.model hw.machine hw.ncpu
+        sysctl hw.ncpu
 
  I got 
 
