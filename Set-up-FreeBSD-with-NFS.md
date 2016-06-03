@@ -28,11 +28,17 @@
 
  > `hw.ncpu: 1`
 
+ Let's set the `$NUMBER_OF_PROCESSORS` environmental variable then:
+
+        export $NUMBER_OF_PROCESSORS=$(sysctl hw.ncpu | tr -d 'a-z.: ')
+
 6. Go to the `freebsdsrc/` directory and run:
 
-        make -j<ncpu> buildworld KERNCONF=UFFIE -DNO_CLEAN
+        sudo make -j$NUMBER_OF_PROCESSORS buildworld KERNCONF=UFFIE -DNO_CLEAN
 
- This command might take an hour or two.
+ This command ran 8h on my ancient laptop. Now it is time to build the kernel:
+
+        sudo make -j$NUMBER_OF_PROCCESORS buildkernel KERNCONF=UFFIE -DNO_CLEAN  
 
 ## Resources
 
