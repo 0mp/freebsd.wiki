@@ -20,7 +20,7 @@
 
         cp GENERIC UFFIE
 
-5. Get the number of the processors you have. ([Source][ncpu].)
+5. Find out what's the number of the processors<sup>[1]</sup> you have:
 
         sysctl hw.ncpu
 
@@ -44,8 +44,9 @@
 
 ## Resources
 
-* [FreeBSD diskless on VirtualBox.](http://oshogbo.vexillium.org/blog/28/)
-* [FreeBSD Development for Smarties: The quest for a better kernel development environment.](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
+1. [How to find out the number of CPU's on FreeBSD?][1]
+2. [FreeBSD diskless on VirtualBox.](http://oshogbo.vexillium.org/blog/28/)
+3. [FreeBSD Development for Smarties: The quest for a better kernel development environment.](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
 
 
-[ncpu]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
+[1]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
