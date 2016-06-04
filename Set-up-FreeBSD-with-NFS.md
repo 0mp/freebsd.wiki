@@ -79,7 +79,7 @@ This part is covered by [the oshogbo's tutorial] in the
 
 2. Add `inetd_enable="YES"` to `/etc/rc.conf` and restart the service:
 
-       service inetd restart
+        service inetd restart
 
 3. Now let's copy `pxeboot` to our `/tftpboot` directory.
 
