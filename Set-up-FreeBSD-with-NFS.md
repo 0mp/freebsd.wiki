@@ -120,6 +120,31 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  >      Exports list on localhost:
  >      /usr/home/0mp/UFFIE                192.168.56.0
 
+ **Warning!** It doesn't seem to work for me yet.
+
+5. Set up what and where to mount. Add the follwing line to `/usr/home/0mp/UFFIE`:
+
+        192.168.56.1:/usr/home/0mp/UFFIE / nfs rw,noatime,nolockd 0 0
+
+6. Set up `loader.conf` and `rc.conf`.
+
+ Add the follwing lines to `/usr/home/0mp/UFFIE/boot/loader.conf`:
+
+        autoboot_delay="3"
+        beastie_disable="YES"
+        boot.nfsroot.options="nolockd,tcp"
+        console="vidconsole,comconsole"
+        comconsole_speed="38400"
+
+ Add the follwing lines to `/usr/home/0mp/UFFIE/etc/rc.conf`:
+
+        sshd_enable="YES"
+        sendmail_enable="NO"
+        sendmail_submit_enable="NO"
+        sendmail_outbound_enable="NO"
+        sendmail_msp_queue_enable="NO"
+        cron_enable="NO"
+        devd_enable="NO"
 
 ## Resources
 
