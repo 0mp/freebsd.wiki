@@ -96,6 +96,32 @@ This part is covered by [the oshogbo's tutorial] in the
  > `Received 268289 bytes during 0.1 seconds in 526 blocks`
 
 
+## Set up NFS server
+
+My **uffie** machines will be assigned the 192.168.56.103 IP address.
+
+1. Add this line to the `/etc/exports` file:
+
+        /usr/home/0mp/UFFIE -alldirs -maproot=root -network 192.168.56 -mask 255.255.255.0
+
+2. Add this line to `/etc/rc.conf`:
+
+        nfs_server_enable="YES"
+
+3. Restart the NFS server:
+
+        service nfsd restart
+
+4. Check if everything is working fine. Run
+
+        showmount -e
+
+ You should get an input like:
+
+ >      Exports list on localhost:
+ >      /usr/home/0mp/UFFIE                192.168.56.0
+
+
 ## Resources
 
 1. [How to find out the number of CPU's on FreeBSD?][1]
