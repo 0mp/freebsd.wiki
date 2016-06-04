@@ -77,7 +77,22 @@ This part is covered by [the oshogbo's tutorial] in the
  Edit uncomment the `tftp dgram udp wait root /usr/libexec/tftpd tftpd -l -s /tftpboot`
  from the `etc/inted.conf` file.
 
-2. Add `inetd_enable="YES"` to `/etc/rc.conf`.
+2. Add `inetd_enable="YES"` to `/etc/rc.conf` and restart the service with `service inetd restart`.
+
+3. Now let's copy `pxeboot` to our `/tftpboot` directory.
+
+        sudo mkdir /tftpboot
+        sudo mkdir /tftpboot/boot
+        sudo cp /boot/pxeboot /tftpboot/boot/pxeboot
+
+4. Test if everything is working fine. Run:
+
+        sudo tftp localhost
+
+ Now in type `get boot/pxeboot` in the tftp prompt. You should get a message similar to:
+
+ > `Received 268289 bytes during 0.1 seconds in 526 blocks`
+
 
 ## Resources
 
