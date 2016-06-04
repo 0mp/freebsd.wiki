@@ -77,7 +77,9 @@ This part is covered by [the oshogbo's tutorial] in the
  Edit uncomment the `tftp dgram udp wait root /usr/libexec/tftpd tftpd -l -s /tftpboot`
  from the `etc/inted.conf` file.
 
-2. Add `inetd_enable="YES"` to `/etc/rc.conf` and restart the service with `service inetd restart`.
+2. Add `inetd_enable="YES"` to `/etc/rc.conf` and restart the service:
+
+       service inetd restart
 
 3. Now let's copy `pxeboot` to our `/tftpboot` directory.
 
