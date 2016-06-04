@@ -101,7 +101,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
 
 1. Add this line to the `/etc/exports` file:
 
-        /usr/home/0mp/UFFIE -alldirs -maproot=root -network 192.168.56 -mask 255.255.255.0
+        /usr/home/0mp/UFFIE -alldirs -maproot=root -network 192.168.56.0 -mask 255.255.255.0
 
 2. Add this line to `/etc/rc.conf`:
 
@@ -120,7 +120,9 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  >      Exports list on localhost:
  >      /usr/home/0mp/UFFIE                192.168.56.0
 
- **Warning!** It doesn't seem to work for me yet.
+ **Warning!** <strike>It doesn't seem to work for me yet.</strike>
+ I recklessly copy-pasted oshogbo's network configuration (`-network 192.168.56`)
+ in `/etc/exports`; it should be `-network 192.168.56.0`.
 
 5. Set up what and where to mount. Add the follwing line to `/usr/home/0mp/UFFIE`:
 
