@@ -83,9 +83,8 @@ This part is covered by [the oshogbo's tutorial] in the
 
 3. Now let's copy `pxeboot` to our `/tftpboot` directory.
 
-        sudo mkdir /tftpboot
-        sudo mkdir /tftpboot/boot
-        sudo cp /boot/pxeboot /tftpboot/boot/pxeboot
+        sudo mkdir -p /usr/home/0mp/UFFIE//tftpboot/boot
+        sudo cp /boot/pxeboot /usr/home/0mp/tftpboot/boot/pxeboot
 
 4. Test if everything is working fine. Run:
 
