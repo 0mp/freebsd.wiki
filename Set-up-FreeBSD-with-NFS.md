@@ -2,13 +2,13 @@
 
 - I use an ancient Hasee Q540S 32-bit laptop with FreeBSD 10.3 i386 installed.
 
-## Tutorial
+## Build FreeBSD from source
 
 1. Get the FreeBSD source code. I'll call the root directory of our local source code copy `freebsdsrc/`.
 
         git clone https://github.com/freebsd/freebsd freebsdsrc
 
-2. Go to the directory with the source code. 
+2. Go to the directory with the source code.
 
         cd freebsdsrc
 
@@ -24,7 +24,7 @@
 
         sysctl hw.ncpu
 
- I got 
+ I got
 
  > `hw.ncpu: 1`
 
@@ -36,17 +36,55 @@
 
         sudo make -j$NUMBER_OF_PROCESSORS buildworld KERNCONF=UFFIE -DNO_CLEAN
 
- This command ran 8h on my ancient laptop. 
+ (This command ran 8h on my ancient laptop.)
 
 7. Now it is time to build the kernel:
 
-        sudo make -j$NUMBER_OF_PROCCESORS buildkernel KERNCONF=UFFIE -DNO_CLEAN  
+        sudo make -j$NUMBER_OF_PROCCESORS buildkernel KERNCONF=UFFIE -DNO_CLEAN
+
+ (It took about 2h to complete.)
+
+8. Let's configure the destination directory for the root file system of
+your new FreeBSD. I chose the `/usr/home/0mp/UFFIE`.
+Just add the following lines to `/etc/src.conf` to set it up:
+
+        .if ${KERNCONF} == "UFFIE"
+          DESTDIR?=/usr/home/0mp/UFFIE
+          MODULES_OVERRIDE=md ufs
+        .endif
+
+9. Create the root file system now:
+
+        sudo make distrib-dirs KERNCONF=UFFIE # Runs for a few seconds.
+        sudo make distribution KERNCONF=UFFIE # This command runs for about 3 minutes.
+
+10. Now it's time to install the world and the kernel.
+
+        sudo make installworld KERNCONF=UFFIE # 5 minutes long.
+        sudo make installkernel KERNCONF=UFFIE # A few seconds.
+
+11. Done. Now it's time to configure you VirtualBox.
+
+## Confugire VirtualBox
+
+This part is covered by [the oshogbo's tutorial] in the
+**VIRTUALBOX CONFIGURATION** section.
+
+## Set up TFTP server
+
+1. Enable TFTP.
+
+ Edit uncomment the `tftp dgram udp wait root /usr/libexec/tftpd tftpd -l -s /tftpboot`
+ from the `etc/inted.conf` file.
+
+2. Add `inetd_enable="YES"` to `/etc/rc.conf`.
 
 ## Resources
 
 1. [How to find out the number of CPU's on FreeBSD?][1]
-2. [FreeBSD diskless on VirtualBox.](http://oshogbo.vexillium.org/blog/28/)
+2. [FreeBSD diskless on VirtualBox.][the oshogbo's tutorial]
 3. [FreeBSD Development for Smarties: The quest for a better kernel development environment.](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
 
 
 [1]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
+[the oshogbo's tutorial]: http://oshogbo.vexillium.org/blog/28/
