@@ -123,3 +123,9 @@ The trail of that command might look like this:
 The format of the events in the `/etc/security/audit_event` is
 _number:name:description:flags_.
 
+
+# 2016-06-25
+
+## TAILQ
+
+- Useful tutorial: https://blog.jasonish.org/2006/08/19/tailq-example/
