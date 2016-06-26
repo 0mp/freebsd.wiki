@@ -4,7 +4,36 @@
 
 The lower the debug log level is the more important it is important.
 
-# Example
+### Example 1
+
+```
+pjdlog_debug_set(1); 
+pjdlog_debug(1, "a");
+pjdlog_debug(2, "b");
+``` 
+
+prints 
+
+> a
+
+### Example 2
+
+```
+pjdlog_debug_set(2); 
+pjdlog_debug(1, "a");
+pjdlog_debug(2, "b");
+``` 
+
+prints 
+
+> a
+
+> b
+
+
+
+
+## Simple usage example
 
 ```
 #include "pjdlog.h"
