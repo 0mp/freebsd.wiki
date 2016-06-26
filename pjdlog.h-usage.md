@@ -1,3 +1,9 @@
+# Usage
+
+## Debug level
+
+The lower the debug log level is the more important it is important.
+
 # Example
 
 ```
