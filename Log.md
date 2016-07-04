@@ -138,3 +138,8 @@ The records of an event share the same time stamp and serial number.
 An audit file is made of records.
 A record is made of tokens.
 
+# 2016-06-25
+
+## TAILQ
+
+- Useful tutorial: https://blog.jasonish.org/2006/08/19/tailq-example/
