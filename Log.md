@@ -123,3 +123,18 @@ The trail of that command might look like this:
 The format of the events in the `/etc/security/audit_event` is
 _number:name:description:flags_.
 
+
+# 2016-06-05
+
+## Linux Audit
+
+An audit file is made of audit events.
+An audit event is made of records.
+A record starts with the `type=` keyword.
+The records of an event share the same time stamp and serial number.
+
+## BSM
+
+An audit file is made of records.
+A record is made of tokens.
+
