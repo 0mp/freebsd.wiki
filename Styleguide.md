@@ -15,7 +15,9 @@
 
 ```
 struct linau_record
+uint64_t
 void *
+uint32_t 
 size_t
 long
 int
