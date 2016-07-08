@@ -4,6 +4,7 @@
 
 ## Header files
 
+Use tabs.
 
 ```
 void		*function_a(const struct verylong_struct_name_here *vsnh, int a,
@@ -12,6 +13,8 @@ int			 function_b(void);
 ```
 
 ## Source files
+
+Use spaces.
 
 ```
 static void *function_a(const struct verylong_struct_name_here *vsnh, int a,
