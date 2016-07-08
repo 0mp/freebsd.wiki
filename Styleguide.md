@@ -15,8 +15,8 @@
 
 ```
 struct linau_record
-long
 void *
+long
 int
 char
 ```
