@@ -16,6 +16,7 @@
 ```
 struct linau_record
 void *
+size_t
 long
 int
 char
