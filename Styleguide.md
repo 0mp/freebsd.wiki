@@ -23,3 +23,14 @@ long
 int
 char
 ```
+
+# Newlines
+
+Generally, never enter two newlines one after another like this:
+
+```
+#define ABC 1
+
+
+static void localfun(int a, int b);
+```
