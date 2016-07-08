@@ -20,8 +20,8 @@
 ## Plan 1
 
     tokenized_event = []
-    while event_has_prioritised_records(event):
-        prec = get_priorities_record(event)
+    while event_has_advanced_records(event):
+        prec = get_advanced_fields(event)
         fields = extract_required_fields(event, prec)
         tokens = construct_related_tokens(prec, fields)
         append_tokens(tokenized_event, tokens)

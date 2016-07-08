@@ -4,6 +4,21 @@
 
 ## Header files
 
+
+```
+void		*function_a(const struct verylong_struct_name_here *vsnh, int a,
+		    int b);
+int		 function_b(void);
+```
+
+## Source files
+
+```
+static void *function_a(const struct verylong_struct_name_here *vsnh, int a,
+    int b);
+int function_b(void);
+```
+
 # Headers
 
 ## Order
@@ -24,7 +39,7 @@ struct linau_record
 uint64_t
 void *
 size_t
-uint32_t 
+uint32_t
 long
 int
 char
