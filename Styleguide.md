@@ -8,7 +8,7 @@
 ```
 void		*function_a(const struct verylong_struct_name_here *vsnh, int a,
 		    int b);
-int		 function_b(void);
+int			 function_b(void);
 ```
 
 ## Source files
