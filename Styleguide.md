@@ -8,7 +8,7 @@ Use tabs.
 
 ```
 void		*function_a(const struct verylong_struct_name_here *vsnh, int a,
-		    int b);
+			    int b);
 int			 function_b(void);
 ```
 
