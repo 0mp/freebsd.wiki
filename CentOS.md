@@ -17,13 +17,15 @@ git clone https://github.com/linux-audit/audit-userspace
 ```
 
 ### Release
-```
+```bash
 curl -O http://people.redhat.com/sgrubb/audit/audit-2.6.5.tar.gz
 ```
 
 ## Install
-```
+```bash
 yum install autoconf automake libtool tcp_wrappers-devel
+# Python and libcap-ng didn't work for me.
+./configure --sbindir=/sbin --with-python=no --with-libwrap --enable-gssapi-krb5=yes --with-libcap-ng=no
 ```
 
 ### Reference to install fixes
