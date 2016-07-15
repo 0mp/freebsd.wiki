@@ -1,3 +1,9 @@
+# Add pjdlog to your project
+
+1. Copy `/contrib/openbsm/bin/auditdistd/pjdlog.*` to your project.
+2. Add `pjdlog.c` to your make file (probably something like `SRCS+=  pjdlog.c` should work).
+3. You'll probably be facing 
+ 
 # Usage
 
 ## Debug level
