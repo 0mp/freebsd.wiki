@@ -7,7 +7,7 @@
         .../pjdlog.h:40:10: fatal error:
             'compat/compat.h' file not found
         #include <compat/compat.h>
-                ^
+                  ^
         1 error generated.
         *** Error code 1
 
