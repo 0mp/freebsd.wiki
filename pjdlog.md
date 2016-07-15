@@ -7,7 +7,7 @@
         .../pjdlog.h:40:10: fatal error:
             'compat/compat.h' file not found
         #include <compat/compat.h>
-                  ^
+                 ^
         1 error generated.
         *** Error code 1
 
@@ -30,7 +30,7 @@ The lower the debug log level is the more important it is important.
 
 ### Example 1
 
-```
+```c
 pjdlog_debug_set(1);
 pjdlog_debug(1, "a");
 pjdlog_debug(2, "b");
@@ -42,7 +42,7 @@ prints
 
 ### Example 2
 
-```
+```c
 pjdlog_debug_set(2);
 pjdlog_debug(1, "a");
 pjdlog_debug(2, "b");
@@ -59,7 +59,7 @@ prints
 
 ## Simple usage example
 
-```
+```c
 #include "pjdlog.h"
 
 int main() {
