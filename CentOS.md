@@ -10,5 +10,7 @@
 # Build audit-userspace
 
 ```
+git clone https://github.com/linux-audit/audit-userspace
+cd audit-userspace
 yum install autoconf automake libtool
 ```
