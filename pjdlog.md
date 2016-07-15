@@ -13,7 +13,9 @@
 
         Stop.
 
- when you try to run `make`. If so then add something like
+ when you try to run `make`. 
+
+ If so then add something like
 
  ```make
 OPENBSMDIR=${.CURDIR}/../../contrib/openbsm
