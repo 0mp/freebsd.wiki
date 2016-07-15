@@ -22,6 +22,8 @@ CFLAGS+=-I${OPENBSMDIR} -I${OPENBSMDIR}/sys
 
  to you Makefile (adjust the paths to fit your project).
 
+4. Add `#include "pjdlog.h"` to your source and you're ready to go.
+
 
 
 # Usage
