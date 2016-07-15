@@ -15,8 +15,10 @@
 
  If so then add something like
 
-      OPENBSMDIR=${.CURDIR}/../../contrib/openbsm
-      CFLAGS+=-I${OPENBSMDIR} -I${OPENBSMDIR}/sys
+ ```make
+OPENBSMDIR=${.CURDIR}/../../contrib/openbsm
+CFLAGS+=-I${OPENBSMDIR} -I${OPENBSMDIR}/sys
+```
 
  to you Makefile (adjust the paths to fit your project).
 
