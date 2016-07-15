@@ -28,7 +28,7 @@ CFLAGS+=-I${OPENBSMDIR} -I${OPENBSMDIR}/sys
 
 ## Debug level
 
-The lower the debug log level is the more important it is important.
+The lower the debug log level is the more it is important.
 
 ### Example 1
 
