@@ -11,12 +11,6 @@
 
 ## Get the source code
 
-### Git
-```
-git clone https://github.com/linux-audit/audit-userspace
-```
-
-### Release
 ```bash
 curl -O http://people.redhat.com/sgrubb/audit/audit-2.6.5.tar.gz
 ```
