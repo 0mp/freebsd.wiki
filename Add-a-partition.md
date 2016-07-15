@@ -7,6 +7,7 @@ newfs -U /dev/ada0s4
 mkdir /17
 echo "/dev/ufs/ada0s4          /17           ufs     rw              2       2" >> /etc/fstab
 mount /17
+chmod 777 /17 # Optional.
 ```
 
 # Reference
