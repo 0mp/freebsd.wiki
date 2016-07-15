@@ -6,3 +6,9 @@
 
 * http://bingobo.info/blog/recipes/how-to-set-up-static-ip-for-centos-in-virtualbox.jsp
 * https://www.centos.org/docs/5/html/5.1/Deployment_Guide/s1-networkscripts-files.html
+
+# Build audit-userspace
+
+```
+yum install autoconf automake libtool
+```
