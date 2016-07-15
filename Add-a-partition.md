@@ -6,6 +6,7 @@ gpart add -t freebsd -b $START -s $SIZE ada0 # -t freebsd-ufs doesn't seem to wo
 newfs -U /dev/ada0s4
 mkdir /17
 echo "/dev/ufs/ada0s4          /17           ufs     rw              2       2" >> /etc/fstab
+mount /17
 ```
 
 # Reference
