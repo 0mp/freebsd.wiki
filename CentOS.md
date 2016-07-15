@@ -23,12 +23,13 @@ curl -O http://people.redhat.com/sgrubb/audit/audit-2.6.5.tar.gz
 
 ## Install
 ```bash
-yum install autoconf automake libtool tcp_wrappers-devel
+yum install autoconf automake libtool tcp_wrappers-devel openldap-devel
 # Python and libcap-ng didn't work for me.
 ./configure --sbindir=/sbin --with-python=no --with-libwrap --enable-gssapi-krb5=yes --with-libcap-ng=no
 ```
 
 ### Reference to install fixes
 * https://workonlinux.wordpress.com/2012/09/12/checking-for-libwrap-configure-error-libwrap-missing/
+* [How to use `yum` to fix missing dependencies issues?][1]
 
-
+[1]: http://stackoverflow.com/questions/28449573/python-ldap-rhel-6-5-install-error
