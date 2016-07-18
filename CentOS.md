@@ -9,7 +9,7 @@
 
 # Build audit-userspace
 
-Alternatively, check this out: http://serverfault.com/questions/753829/auditd-how-to-install-from-source-in-ubuntu.
+- Alternatively, check this out: http://serverfault.com/questions/753829/auditd-how-to-install-from-source-in-ubuntu.
 
 ## Get the source code
 
