@@ -31,4 +31,18 @@ make install
 * https://workonlinux.wordpress.com/2012/09/12/checking-for-libwrap-configure-error-libwrap-missing/
 * [How to use `yum` to fix missing dependencies issues?][1]
 
+### How to find out if I succeed?
+
+```
+# Stop auditd.
+service auditd stop
+# Backup old logs.
+mv /var/log/audit/audit.log /var/log/audit/audit2.log 
+# Start auditd.
+service auditd start
+# Check out the record starting with `type=DAEMON_START`.
+# It has a field called ver which value is the auditd's version.
+head /var/log/audit/audit.log 
+```
+
 [1]: http://stackoverflow.com/questions/28449573/python-ldap-rhel-6-5-install-error
