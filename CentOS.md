@@ -15,6 +15,9 @@
 
 ```bash
 curl -O http://people.redhat.com/sgrubb/audit/audit-2.6.5.tar.gz
+gzip -d audit-2.6.5.tar.gz
+tar xf audit-2.6.5.tar
+cd audit-2.6.5
 ```
 
 ## Install
