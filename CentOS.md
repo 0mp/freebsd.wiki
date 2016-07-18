@@ -33,7 +33,7 @@ make install
 
 ### How to find out if I succeed?
 
-```
+```bash
 # Stop auditd.
 service auditd stop
 # Backup old logs.
