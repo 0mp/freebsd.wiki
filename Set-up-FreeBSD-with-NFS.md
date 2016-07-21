@@ -74,8 +74,17 @@ This part is covered by [the oshogbo's tutorial] in the
 
 1. Enable TFTP.
 
- Edit uncomment the `tftp dgram udp wait root /usr/libexec/tftpd tftpd -l -s /tftpboot`
- from the `etc/inted.conf` file.
+ Uncomment the 
+
+        tftp dgram udp wait root /usr/libexec/tftpd tftpd -l -s /tftpboot 
+
+ line from the `/etc/inted.conf` file.
+
+ Edit it so that `/tftpboot` points to your kernel's root directory. In my case the line looks like this:
+
+        tftp dgram udp wait root /usr/libexec/tftpd tftpd -l -s /usr/home/0mp/UFFIE
+
+ (I've got `pxeboot` file there if that matters.)
 
 2. Add `inetd_enable="YES"` to `/etc/rc.conf` and restart the service:
 
@@ -83,7 +92,7 @@ This part is covered by [the oshogbo's tutorial] in the
 
 3. Now let's copy `pxeboot` to our `/tftpboot` directory.
 
-        sudo mkdir -p /usr/home/0mp/UFFIE//tftpboot/boot
+        sudo mkdir -p /usr/home/0mp/UFFIE/tftpboot/boot
         sudo cp /boot/pxeboot /usr/home/0mp/tftpboot/boot/pxeboot
 
 4. Test if everything is working fine. Run:
