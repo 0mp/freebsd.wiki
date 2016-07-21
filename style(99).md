@@ -1,8 +1,23 @@
 # Functions
 
-# Declarations
+## Arguments
 
-## Header files
+### The order of assertions
+
+The assertions checking the arguments should be the same as the order of the arguments themselves.
+
+    int
+    fun(void *p, void *q, struct rstruct *r)
+    {
+            assert(p != NULL);
+            assert(q != NULL);
+            assert(r != NULL);
+            assert(r->rs_val != 0);
+    }
+
+## Declarations
+
+### Header files
 
 Use tabs.
 
@@ -12,7 +27,7 @@ void		*function_a(const struct verylong_struct_name_here *vsnh, int a,
 int			 function_b(void);
 ```
 
-## Source files
+### Source files
 
 Use spaces.
 
