@@ -90,10 +90,9 @@ This part is covered by [the oshogbo's tutorial] in the
 
         service inetd restart
 
-3. Now let's copy `pxeboot` to our `/tftpboot` directory.
+3. Now let's get a copy of `pxeboot`.
 
-        sudo mkdir -p /usr/home/0mp/UFFIE/tftpboot/boot
-        sudo cp /boot/pxeboot /usr/home/0mp/tftpboot/boot/pxeboot
+        sudo cp /boot/pxeboot /usr/home/0mp/pxeboot
 
 4. Test if everything is working fine. Run:
 
@@ -133,9 +132,11 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  I recklessly copy-pasted oshogbo's network configuration (`-network 192.168.56`)
  in `/etc/exports`; it should be `-network 192.168.56.0`.
 
-5. Set up what and where to mount. Add the follwing line to `/usr/home/0mp/UFFIE`:
+5. Set up what and where to mount. Add the follwing line to `/usr/home/0mp/UFFIE/etc/fstab`:
 
         192.168.56.1:/usr/home/0mp/UFFIE / nfs rw,noatime,nolockd 0 0
+
+ **TODO: Possible error here!**
 
 6. Set up `loader.conf` and `rc.conf`.
 
