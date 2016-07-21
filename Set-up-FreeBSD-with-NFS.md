@@ -65,7 +65,7 @@ Just add the following lines to `/etc/src.conf` to set it up:
 
 11. Done. Now it's time to configure you VirtualBox.
 
-## Confugire VirtualBox
+## Configure VirtualBox
 
 This part is covered by [the oshogbo's tutorial] in the
 **VIRTUALBOX CONFIGURATION** section.
