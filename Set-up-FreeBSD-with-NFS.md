@@ -134,7 +134,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
 
 5. Set up what and where to mount. Add the follwing line to `/usr/home/0mp/UFFIE/etc/fstab`:
 
-        192.168.56.1:/usr/home/0mp/UFFIE / nfs rw,noatime,nolockd 0 0
+        192.168.56.0:/usr/home/0mp/UFFIE / nfs rw,noatime,nolockd 0 0
 
  **TODO: Possible error here!**
 
