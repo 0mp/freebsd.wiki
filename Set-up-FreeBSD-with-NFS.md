@@ -158,9 +158,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
         cron_enable="NO"
         devd_enable="NO"
 
-## Configure a dhcp server
-
-## Configure VirtualBox
+## Configure a DHCP server
 
 This part is covered by [the oshogbo's tutorial] in the
 **DHCP SERVER** section.
