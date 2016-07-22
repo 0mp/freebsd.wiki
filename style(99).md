@@ -58,10 +58,19 @@ uint64_t
 void *
 size_t
 uint32_t
+au_id_t
+au_asid_t
+uid_t
+gid_t
+uid_t
+gid_t
+pid_t
 long
 int
 char
 ```
+
+* `pid_t` is `int32_t`.
 
 # Newlines
 
