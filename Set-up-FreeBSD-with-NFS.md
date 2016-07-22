@@ -132,7 +132,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  I recklessly copy-pasted oshogbo's network configuration (`-network 192.168.56`)
  in `/etc/exports`; it should be `-network 192.168.56.0`.
 
-5. Set up what and where to mount. Add the follwing line to `/usr/home/0mp/UFFIE/etc/fstab`:
+5. Set up what and where to mount. Add the following line to `/usr/home/0mp/UFFIE/etc/fstab`:
 
         192.168.56.0:/usr/home/0mp/UFFIE / nfs rw,noatime,nolockd 0 0
 
@@ -140,7 +140,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
 
 6. Set up `loader.conf` and `rc.conf`.
 
- Add the follwing lines to `/usr/home/0mp/UFFIE/boot/loader.conf`:
+ Add the following lines to `/usr/home/0mp/UFFIE/boot/loader.conf`:
 
         autoboot_delay="3"
         beastie_disable="YES"
@@ -148,7 +148,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
         console="vidconsole,comconsole"
         comconsole_speed="38400"
 
- Add the follwing lines to `/usr/home/0mp/UFFIE/etc/rc.conf`:
+ Add the following lines to `/usr/home/0mp/UFFIE/etc/rc.conf`:
 
         sshd_enable="YES"
         sendmail_enable="NO"
