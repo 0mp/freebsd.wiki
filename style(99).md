@@ -71,6 +71,7 @@ char
 ```
 
 * `pid_t` is `int32_t`.
+* `uid_t` is `__uint32_t`.
 
 # Newlines
 
