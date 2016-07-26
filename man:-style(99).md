@@ -114,5 +114,5 @@ static void localfun(int a, int b);
 
 ---
 
-<sup>(1): I use 8 spaces instead of tabs in this documentsince Markdown can
+<sup>I use 8 spaces instead of tabs in this documentsince Markdown can
 mess up the indenetaion.</sup>
