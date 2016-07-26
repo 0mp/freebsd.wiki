@@ -6,14 +6,16 @@
 
 The assertions checking the arguments should be the same as the order of the arguments themselves.
 
-    int
-    fun(void *p, void *q, struct rstruct *r)
-    {
-            assert(p != NULL);
-            assert(q != NULL);
-            assert(r != NULL);
-            assert(r->rs_val != 0);
-    }
+```c
+int
+fun(void *p, void *q, struct rstruct *r)
+{
+        assert(p != NULL);
+        assert(q != NULL);
+        assert(r != NULL);
+        assert(r->rs_val != 0);
+}
+```
 
 ## Declarations
 
@@ -21,17 +23,17 @@ The assertions checking the arguments should be the same as the order of the arg
 
 Use tabs.
 
-```
-void		*function_a(const struct verylong_struct_name_here *vsnh, int a,
-			    int b);
-int			 function_b(void);
+```c
+void    *function_a(const struct verylong_struct_name_here *vsnh, int a,
+            int b);
+int      function_b(void);
 ```
 
 ### Source files
 
 Use spaces.
 
-```
+```c
 static void *function_a(const struct verylong_struct_name_here *vsnh, int a,
     int b);
 int function_b(void);
@@ -45,13 +47,14 @@ int function_b(void);
 2. Standard C Library header files.
 3. Other libraries header files.
 4. Local header files.
+
 # Local variables
 
 * All the local variables should be declared at the beginning of the function.
 
 ## Order
 
-```
+```c
 struct linau_record
 uint64_t
 void *
@@ -77,29 +80,39 @@ char
 * Break lines as far as you can.
 
  * Good
-  
-          PJDLOG_VERIFY(au_close_buffer_tm(aud, aueid, buf, buflenp, tm) == 0 && 
-              fun(aud));
+
+  ```c
+  PJDLOG_VERIFY(au_close_buffer_tm(aud, aueid, buf, buflenp, tm) == 0 &&
+      fun(aud));
+  ```
 
  * Bad
 
-          PJDLOG_VERIFY(
-              au_close_buffer_tm(aurecordd, aueventid, buf, buflenp, tm) == 0);
+  ```c
+  PJDLOG_VERIFY(
+      au_close_buffer_tm(aurecordd, aueventid, buf, buflenp, tm) == 0);
+  ```
 
 * Break before the last two arguments if it improves readability.
 
-        PJDLOG_VERIFY(au_close_buffer_tm(aurecordd, aueventid, buf, 
-            buflenp, tm) == 0);
+ ```c
+ PJDLOG_VERIFY(au_close_buffer_tm(aurecordd, aueventid, buf,
+     buflenp, tm) == 0);
+ ```
 
 
 # Newlines
 
 Generally, never enter two newlines one after another like this:
 
-```
+```c
 #define ABC 1
 
 
 static void localfun(int a, int b);
 ```
 
+---
+
+<sup>(1): I use 8 spaces instead of tabs in this documentsince Markdown can
+mess up the indenetaion.</sup>
