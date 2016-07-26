@@ -45,7 +45,6 @@ int function_b(void);
 2. Standard C Library header files.
 3. Other libraries header files.
 4. Local header files.
-
 # Local variables
 
 * All the local variables should be declared at the beginning of the function.
@@ -71,6 +70,28 @@ char
 * `pid_t` is `int32_t`.
 * `uid_t` is `__uint32_t`.
 
+# Indentation
+
+## Breaking too long lines
+
+* Break lines as far as you can.
+
+ * Good
+  
+          PJDLOG_VERIFY(au_close_buffer_tm(aud, aueid, buf, buflenp, tm) == 0 && 
+              fun(aud));
+
+ * Bad
+
+          PJDLOG_VERIFY(
+              au_close_buffer_tm(aurecordd, aueventid, buf, buflenp, tm) == 0);
+
+* Break before the last two arguments if it improves readability.
+
+        PJDLOG_VERIFY(au_close_buffer_tm(aurecordd, aueventid, buf, 
+            buflenp, tm) == 0);
+
+
 # Newlines
 
 Generally, never enter two newlines one after another like this:
@@ -81,3 +102,4 @@ Generally, never enter two newlines one after another like this:
 
 static void localfun(int a, int b);
 ```
+
