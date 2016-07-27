@@ -169,6 +169,10 @@ This part is covered by [the oshogbo's tutorial] in the
 2. [FreeBSD diskless on VirtualBox.][the oshogbo's tutorial]
 3. [FreeBSD Development for Smarties: The quest for a better kernel development environment.](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
 
+### Extras
+
+1. [A potentially useful thread on the FreeBSD forum about mounting from NFS.](https://forums.freebsd.org/threads/42172/)
+
 
 [1]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
 [the oshogbo's tutorial]: http://oshogbo.vexillium.org/blog/28/
