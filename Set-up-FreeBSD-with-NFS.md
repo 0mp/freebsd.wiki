@@ -171,7 +171,7 @@ This part is covered by [the oshogbo's tutorial] in the
 
 ### Extras
 
-1. [A potentially useful thread on the FreeBSD forum about mounting from NFS.](https://forums.freebsd.org/threads/42172/)
+1. [A potentially useful thread on the FreeBSD forum about mounting from NFS (Can't NFS mount exported root).](https://forums.freebsd.org/threads/42172/)
 
 
 [1]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
