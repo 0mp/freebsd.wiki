@@ -38,9 +38,9 @@
 
  I got
 
- > ```
- hw.ncpu: 1
- ```
+ >  ```
+ >  hw.ncpu: 1
+ >  ```
 
  Let's set the `$NUMBER_OF_PROCESSORS` environmental variable then:
 
@@ -203,9 +203,9 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  You should get an input like:
 
  > ```
-   Exports list on localhost:
-   /usr/home/0mp/UFFIE                192.168.56.0
-   ```
+ >  Exports list on localhost:
+ >  /usr/home/0mp/UFFIE                192.168.56.0
+ >  ```
 
  **Warning!** <strike>It doesn't seem to work for me yet.</strike>
  I recklessly copy-pasted oshogbo's network configuration (`-network 192.168.56`)
@@ -305,8 +305,8 @@ From my experience:
 * The boot process might freeze when you see something similar to
 
  > ```
-   NFS ROOT: 192.168.56.1:/usr/home/0mp/UFFIE/
-   ```
+ > NFS ROOT: 192.168.56.1:/usr/home/0mp/UFFIE/
+ > ```
 
  In my case I had to leave it for 20-30 minutes to be able to login.
 
@@ -321,8 +321,8 @@ From my experience:
  3. You should get a message like this:
 
   > ```
-  Received 333825 bytes during 0.0 seconds in 655 blocks
-  ```
+  > Received 333825 bytes during 0.0 seconds in 655 blocks
+  > ```
 
  You actually save a copy of the `pxeboot` file in the current
  working directory. Hence the presence of those `pxeboot` files
