@@ -308,7 +308,7 @@ From my experience:
  > NFS ROOT: 192.168.56.1:/usr/home/0mp/UFFIE/
  > ```
 
- In my case I had to leave it for 20-30 minutes to be able to login.
+ In my case I had to leave it for 3 hours (_sic!_) to be able to login.
 
 # FAQ
 
