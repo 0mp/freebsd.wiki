@@ -320,13 +320,13 @@ From my experience:
  2. Enter `get boot/pxeboot` when prompted by `tftp`.
  3. You should get a message like this:
 
-  > ```
-  > Received 333825 bytes during 0.0 seconds in 655 blocks
-  > ```
+   > ```
+   > Received 333825 bytes during 0.0 seconds in 655 blocks
+   > ```
 
  You actually save a copy of the `pxeboot` file in the current
- working directory. Hence the presence of those `pxeboot` files
- all over your system.
+ working director when you do this. Hence the presence of those 
+ `pxeboot` files all over your system.
 
 2. Here's my NFS related section in `/etc/rc.conf`:
 
