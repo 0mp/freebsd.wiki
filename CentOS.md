@@ -52,6 +52,8 @@ http://www.ostechnix.com/install-linux-kernel-4-4-5-centos-ubuntu/
 
 # Configure auditd
 
+https://www.digitalocean.com/community/tutorials/how-to-write-custom-system-audit-rules-on-centos-7
+
 * Add the rules to `/etc/audit/rules.d/audit.rules` to make them permanent.
 
 [1]: http://stackoverflow.com/questions/28449573/python-ldap-rhel-6-5-install-error
