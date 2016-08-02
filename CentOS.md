@@ -22,10 +22,8 @@ cd audit-2.6.5
 
 ## Install
 ```bash
-yum install autoconf automake libtool tcp_wrappers-devel openldap-devel
-# Python and libcap-ng didn't work for me.
-# This is why I set --with-python and --with-libcap-ng to no instead to yes.
-./configure --sbindir=/sbin --with-python=no --with-libwrap --enable-gssapi-krb5=yes --with-libcap-ng=no
+yum install libtool tcp_wrappers-devel openldap-devel python-devel libcap-ng-devel swig
+./configure --sbindir=/sbin --with-python=yes --with-libwrap --enable-gssapi-krb5=yes --with-libcap-ng=yes
 make
 make install
 ```
@@ -40,12 +38,12 @@ make install
 # Stop auditd.
 service auditd stop
 # Backup old logs.
-mv /var/log/audit/audit.log /var/log/audit/audit2.log 
+mv /var/log/audit/audit.log /var/log/audit/audit2.log
 # Start auditd.
 service auditd start
 # Check out the record starting with `type=DAEMON_START`.
 # It has a field called ver which value is the auditd's version.
-head /var/log/audit/audit.log 
+head /var/log/audit/audit.log
 ```
 
 [1]: http://stackoverflow.com/questions/28449573/python-ldap-rhel-6-5-install-error
