@@ -46,4 +46,8 @@ service auditd start
 head /var/log/audit/audit.log
 ```
 
+# Install the latest kernel
+
+http://www.ostechnix.com/install-linux-kernel-4-4-5-centos-ubuntu/
+
 [1]: http://stackoverflow.com/questions/28449573/python-ldap-rhel-6-5-install-error
