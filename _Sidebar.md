@@ -1,7 +1,13 @@
 # FreeBSD
 
-- [Add a partition](./Add-a-partition)
-- [Set up FreeBSD with NFS](./Set-up-FreeBSD-with-NFS)
+- [Add a partition.](./Add-a-partition)
+- [Set up FreeBSD with NFS.](./Set-up-FreeBSD-with-NFS)
+
+# Linux Audit
+
+- [General notes.](./Linux-Audit)
+- [Notes on CentOS configuration.](./CentOS)
+- [Sample log files](./Linux-Audit-Log-Files)
 
 # man
 
