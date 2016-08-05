@@ -12,7 +12,7 @@ Functions generating very similar tokens are `au_to_attr32()` and
 Prototype
 =========
 
-The prototype is defined in `contrib/openbsm/sys/bsm/audit_record.h`:
+The prototype is defined in `sys/bsm/audit_record.h`:
 
 ```c
 #if defined(_KERNEL) || defined(KERNEL)
