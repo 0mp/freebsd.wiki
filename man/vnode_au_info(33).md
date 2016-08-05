@@ -35,3 +35,13 @@ Usage
 
 I've not found any interface functions for this structure so I guess it has to
 be managed manually.
+
+Additionally, as we can see in `contrib/openbsm/sys/bsm/audit_record.h`:
+
+```c
+#if defined(_KERNEL) || defined(KERNEL)
+token_t	*au_to_attr(struct vnode_au_info *vni);
+token_t	*au_to_attr32(struct vnode_au_info *vni);
+token_t	*au_to_attr64(struct vnode_au_info *vni);
+#endif
+```

@@ -12,6 +12,7 @@
 # man
 
 - [auditdistd(8)](./auditdistd(8))
+- [au_to_attr(33)](./au_to_attr(33))
 - [pjdlog(3)](./pjdlog(3))
 - [style(99)](./style(99))
 - [vattr(99)](./vattr(99))
