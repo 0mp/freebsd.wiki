@@ -4,7 +4,7 @@
 General
 =======
 
-The structure is required by `au_to_attr()` (see `au_token(3)).
+The structure is required by `au_to_attr()` (see `au_token(3)`).
 
 Definition
 ==========
