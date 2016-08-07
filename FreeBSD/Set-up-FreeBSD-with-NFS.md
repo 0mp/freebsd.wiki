@@ -289,7 +289,14 @@ configuration:
  }
  ```
 
-3. Start the DHCP deamon:
+3. Add these lines to `/etc/rc.conf`:
+
+ ```
+ dhcpd_enable="YES"
+ dhcpd_ifaces="vboxnet0"
+ ```
+
+4. Start the DHCP deamon:
 
  ```sh
  service isc-dhcpd restart
