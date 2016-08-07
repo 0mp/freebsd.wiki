@@ -75,6 +75,8 @@ Just add the following lines to `/etc/src.conf` to set it up:
  .endif
  ```
 
+ _Remember to use spaces not tabs if you wish to indent the code._
+
 9. Create the root file system now:
 
  ```sh
