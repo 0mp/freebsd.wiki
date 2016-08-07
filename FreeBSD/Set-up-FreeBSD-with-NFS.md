@@ -1,15 +1,22 @@
-# Assumptions
+Assumptions
+===========
 
 - I use an ancient Hasee Q540S 32-bit laptop with FreeBSD 10.3 i386 installed.
 
-# Steps
+Steps
+=====
 
-## Build FreeBSD from source
+Originally, I tried to configure NFS on Hasee Q540S (32-bit) but eventually I
+switched to a much faster Dell L702X (64-bit).
 
-1. Get the FreeBSD source code. I'll call the root directory of our local source code copy `freebsdsrc/`.
+Build FreeBSD from source
+-------------------------
+
+1. Get the FreeBSD source code. I'll call the root directory of our local source
+code copy `freebsdsrc/`.
 
  ```sh
- git clone https://github.com/freebsd/freebsd freebsdsrca
+ git clone https://github.com/freebsd/freebsd freebsdsrc
  ```
 
 2. Go to the directory with the source code.
@@ -21,10 +28,14 @@
 3. Go to the directory with the kernel's configuration code.
 
  ```sh
- cd sys/i386/conf
+ # If your system is 32-bit.
+ cd sys/i386/conf/
+ # If your system is 64-bit.
+ cd sys/amd64/conf/
  ```
 
-4. Get a copy of the **GENERIC** kernel (I'll call my copy _UFFIE_). It will be the base for our customisations.
+4. Get a copy of the **GENERIC** kernel (I'll call my copy _UFFIE_). It will be
+the base for our customisations.
 
  ```sh
  cp GENERIC UFFIE
@@ -36,7 +47,7 @@
  sysctl hw.ncpu
  ```
 
- I got
+ I got:
 
  >  ```
  >  hw.ncpu: 1
@@ -54,7 +65,8 @@
  sudo make -j$NUMBER_OF_PROCESSORS buildworld KERNCONF=UFFIE -DNO_CLEAN
  ```
 
- _Estimated time: 8 hours._
+ _Estimated time on Hasee Q540S running on a one processor: 8 hours._
+ _Estimated time on Dell L702X running on 8 processors: 98 minutes._
 
 7. Now it is time to build the kernel:
 
@@ -62,11 +74,12 @@
  sudo make -j$NUMBER_OF_PROCCESORS buildkernel KERNCONF=UFFIE -DNO_CLEAN
  ```
 
- _Estimated time: 2 hours._
+ _Estimated time on Hasee Q540S running on a one processor: 2 hours._
+ _Estimated time on Dell L702X running on 8 processors: 19 minutes._
 
 8. Let's configure the destination directory for the root file system of
-your new FreeBSD. I chose the `/usr/home/0mp/UFFIE`.
-Just add the following lines to `/etc/src.conf` to set it up:
+your new FreeBSD. I chose the `/usr/home/0mp/UFFIE`. Just add the following
+lines to `/etc/src.conf` to set it up:
 
  ```
  .if ${KERNCONF} == "UFFIE"
@@ -83,13 +96,13 @@ Just add the following lines to `/etc/src.conf` to set it up:
  sudo make distrib-dirs KERNCONF=UFFIE
  ```
 
- _Estimated time: a few secods._
+ _Estimated time on Hasee Q540S running on a one processor: a few seconds._
 
  ```sh
  sudo make distribution KERNCONF=UFFIE
  ```
 
- _Estimated time: 3 minutes._
+ _Estimated time on Hasee Q540S running on a one processor: 3 minutes._
 
 10. Now it's time to install the world and the kernel.
 
@@ -97,36 +110,50 @@ Just add the following lines to `/etc/src.conf` to set it up:
  sudo make installworld KERNCONF=UFFIE
  ```
 
- _Estimated time: 5 minutes._
+ _Estimated time on Hasee Q540S running on a one processor: 5 minutes._
 
  ```sh
  sudo make installkernel KERNCONF=UFFIE
  ```
 
- _Estimated time: a few secods._
+ _Estimated time on Hasee Q540S running on a one processor: a few seconds._
 
 
 11. Done. Now it's time to configure you VirtualBox.
 
 
-## Configure VirtualBox
+Configure VirtualBox
+--------------------
 
-This part is covered by [the oshogbo's tutorial] in the
+### Configure VirtualBox
+
+1. Open **File** > **Preferences** > **Network** > **Host-only Networks**.
+2. Click the **Add host-only network (Ins)** button with a flag and a plus.
+3. Select your new network (I'll assume its name is `vboxnet0`) and click the
+**Edit host-only network (Space)** screwdriver button.
+4. Open **DHCP Server** and uncheck **Enable Server**.
+
+### Configure a virtual machine
+
+1. Go **Machine** > **New** to open the **Create Virtual Machine** window.
+2. Call your FreeBSD machine however you wish. Choose the proper version of
+FreeBSD - pay attention to the **Version** (32-bit or 64-bit).
+3. Give your machine some RAM.
+4. Add a reasonable hard drive.
+5. Select your newly created machine and open **Settings** > **Network** >
+**Adapter 1**.
+6. Check **Enable Network Adapter**.
+7. Choose **Host-only Adapter** from the **Attached to:** list. Select
+_vboxnet0_ in the **Name:** field.
+8. Click **Advanced** and put down the value of the **MAC Address:** field
+somewhere.
+
+The VirtualBox configuration is also covered by [the oshogbo's tutorial] in the
 **VIRTUALBOX CONFIGURATION** section.
 
-The only important information for the sake of this tutorial are:
 
-- I use only one network adapter.
- - It is attached to a **Host-only Adapter** named _vboxnet0_.
- - The **Adapter Type** is _PCnet-FAST III (Am79C973)_.
- - The **Promiscous Mode** is set to _Allow All_.
- - The **MAC Address** is _08002722A964_.
- - The **Cabel Connected** option is checked.
-- When it comes to the **System** > **Motherboard** settings:
- - **Chipset** is set to _ICH9_.
-
-
-## Set up TFTP server
+Set up TFTP server
+------------------
 
 1. Enable TFTP.
 
@@ -166,10 +193,13 @@ The only important information for the sake of this tutorial are:
 
  > `Received 268289 bytes during 0.1 seconds in 526 blocks`
 
- See FAQ if you've got `pxeboot` files scattered around the system.
+ You've just downloaded a copy of `pxeboot` to the current folder - you should
+ probably delete it. See FAQ if you've got `pxeboot` files scattered around the
+ system.
 
 
-## Set up NFS server
+Set up NFS server
+-----------------
 
 My **uffie** machines will be assigned the 192.168.56.103 IP address.
 
@@ -183,10 +213,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
 
  ```
  nfs_server_enable="YES"
- nfs_client_enable="YES"
  ```
-
- _Disclaimer: The second line might be redundant. I do not know yet._
 
 3. Restart the NFS server:
 
@@ -194,7 +221,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  service nfsd restart
  ```
 
-4. Check if everything is working fine. Run
+4. Check if everything is working fine. Run:
 
  ```sh
  showmount -e
@@ -206,10 +233,6 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  >  Exports list on localhost:
  >  /usr/home/0mp/UFFIE                192.168.56.0
  >  ```
-
- **Warning!** <strike>It doesn't seem to work for me yet.</strike>
- I recklessly copy-pasted oshogbo's network configuration (`-network 192.168.56`)
- in `/etc/exports`; it should be `-network 192.168.56.0`.
 
 5. Set up what and where to mount. Add the following line to `/usr/home/0mp/UFFIE/etc/fstab`:
 
@@ -238,23 +261,15 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  devd_enable="NO"
  ```
 
-7. Add the following line to `/etc/hosts.allow`. Change it to fit your
-configuration.
+Configure a DHCP server
+-----------------------
 
+1. Install `isc-dhcpd`. For example with:
+
+ ```sh
+ pkg install isc-dhcp43-server
  ```
- ALL : 192.168.56.0/255.255.255.0 : allow
- ```
 
- I am not sure if it is necessary though.
-
-## Configure a DHCP server
-
-This part is covered in detail by [the oshogbo's tutorial] in the
-**DHCP SERVER** section.
-
-Here's a quick summary:
-
-1. Install `isc-dhcpd`. For example: `pkg install isc-dhcp43-server`.
 2. Modify `/usr/local/etc/dhcpd.conf` to suit your needs. Here's mine
 configuration:
 
@@ -264,7 +279,7 @@ configuration:
 
  ddns-update-style none;
 
- # You set the subnet and mask the same as in /etc/exports.
+ # Set the subnet and the mask values the same as in /etc/exports.
  subnet 192.168.56.0 netmask 255.255.255.0 {
    authoritative;
    use-host-decl-names on;
@@ -277,7 +292,7 @@ configuration:
      # The fixed IP address assigned to the virtual machine.
      fixed-address 192.168.56.103;
 
-     # The path to the boot loader relative to the option root-path below.
+     # The path to the boot loader; it is relative to the root-path below.
      filename "boot/pxeboot";
 
      # The IP address that provides the NFS.
@@ -302,10 +317,26 @@ configuration:
  service isc-dhcpd restart
  ```
 
+This part is also covered in detail by [the oshogbo's tutorial] in the
+**DHCP SERVER** section.
 
-## Start the virtual machine!
 
-Start your machine in VirtualBox.
+Boot FreeBSD over NFS!
+--------------------------
+
+1. Reboot your host FreeBSD (_just to be sure that everything is configured_).
+2. Start VirtualBox.
+3. Start the DHCP server
+
+ ```sh
+ service isc-dhcpd restart
+ ```
+
+ This step is needed because DHCP probably failed to start since there had been
+ no `vboxnet0` interface before VirtualBox was launched. Now, as VirtualBox is
+ up and running we want to restart the DHCP server.
+
+4.
 
 From my experience:
 
@@ -315,9 +346,26 @@ From my experience:
  > NFS ROOT: 192.168.56.1:/usr/home/0mp/UFFIE/
  > ```
 
- In my case I had to leave it for 3 hours (_sic!_) to be able to login.
+ In my case I had to leave it for 3 hours (_sic!_) to be able to log in on
+ Hasee Q540S. It takes about a minute to boot over NFS on Dell L702X however.
 
-# FAQ
+
+Extras
+======
+
+1. [A potentially useful thread on the FreeBSD forum about mounting from NFS (Can't NFS mount exported root).](https://forums.freebsd.org/threads/42172/)
+2. Here's my NFS related section in `/etc/rc.conf`:
+
+ ```
+ inetd_enable="YES"
+ nfs_server_enable="YES"
+ dhcpd_enable="YES"
+ dhcpd_ifaces="vboxnet0"
+ ```
+
+
+FAQ
+===
 
 1. Why do I have so many `pxeboot` files scattered around?
 
@@ -335,28 +383,13 @@ From my experience:
  working director when you do this. Hence the presence of those
  `pxeboot` files all over your system.
 
-2. Here's my NFS related section in `/etc/rc.conf`:
 
- ```
- inetd_enable="YES"
- rpcbind_enable="YES"
- nfs_server_enable="YES"
- nfs_client_enable="YES"
- mountd_enable="YES"
- mountd_flags="-r"
- dhcpd_enable="YES"
- dhcpd_ifaces="vboxnet0"
- ```
-
-# Resources
+Resources
+=========
 
 1. [How to find out the number of CPU's on FreeBSD?][1]
 2. [FreeBSD diskless on VirtualBox.][the oshogbo's tutorial]
 3. [FreeBSD Development for Smarties: The quest for a better kernel development environment.](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
-
-## Extras
-
-1. [A potentially useful thread on the FreeBSD forum about mounting from NFS (Can't NFS mount exported root).](https://forums.freebsd.org/threads/42172/)
 
 
 [1]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
