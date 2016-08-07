@@ -1,0 +1,2 @@
+- https://lists.freebsd.org/pipermail/freebsd-hackers/2007-July/021263.html
+- https://github.com/majnemer/davesdots/blob/master/vim/plugin/freebsd.vim
