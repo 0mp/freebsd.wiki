@@ -70,8 +70,8 @@ Just add the following lines to `/etc/src.conf` to set it up:
 
  ```
  .if ${KERNCONF} == "UFFIE"
-   DESTDIR?=/usr/home/0mp/UFFIE
-   MODULES_OVERRIDE=md ufs
+     DESTDIR?=/usr/home/0mp/UFFIE
+     MODULES_OVERRIDE=md ufs
  .endif
  ```
 
@@ -325,7 +325,7 @@ From my experience:
    > ```
 
  You actually save a copy of the `pxeboot` file in the current
- working director when you do this. Hence the presence of those 
+ working director when you do this. Hence the presence of those
  `pxeboot` files all over your system.
 
 2. Here's my NFS related section in `/etc/rc.conf`:
