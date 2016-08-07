@@ -144,8 +144,6 @@ The only important information for the sake of this tutorial are:
  tftp    dgram   udp     wait    root    /usr/libexec/tftpd      tftpd -l -s /usr/home/0mp/UFFIE
  ```
 
- (I've got `pxeboot` file there if that matters.)
-
 2. Add `inetd_enable="YES"` to `/etc/rc.conf` and restart the service:
 
  ```sh
