@@ -326,28 +326,25 @@ Boot FreeBSD over NFS!
 
 1. Reboot your host FreeBSD (_just to be sure that everything is configured_).
 2. Start VirtualBox.
-3. Start the DHCP server
+3. Start the virtual machine to activate _vboxnet0_.
+
+ This step is needed because DHCP probably failed to start since there had been
+ no `vboxnet0` interface before a virtual machine was launched. Now, as 
+ VirtualBox host-only network is up and running we want to restart the DHCP 
+ server.
+
+3. Restart the DHCP server
 
  ```sh
  service isc-dhcpd restart
  ```
 
- This step is needed because DHCP probably failed to start since there had been
- no `vboxnet0` interface before VirtualBox was launched. Now, as VirtualBox is
- up and running we want to restart the DHCP server.
+ It might fail if _vboxnet0_ is not yet available.
 
-4.
+4. Start your virtual machine. Hopefully, it will boot over the network.
 
-From my experience:
-
-* The boot process might freeze when you see something similar to
-
- > ```
- > NFS ROOT: 192.168.56.1:/usr/home/0mp/UFFIE/
- > ```
-
- In my case I had to leave it for 3 hours (_sic!_) to be able to log in on
- Hasee Q540S. It takes about a minute to boot over NFS on Dell L702X however.
+ You might need to restart your machine if the DHCP server isn't yet fully
+ functional.
 
 
 Extras
@@ -382,6 +379,15 @@ FAQ
  You actually save a copy of the `pxeboot` file in the current
  working director when you do this. Hence the presence of those
  `pxeboot` files all over your system.
+
+2. The boot process might freeze when you see something similar to
+
+ > ```
+ > NFS ROOT: 192.168.56.1:/usr/home/0mp/UFFIE/
+ > ```
+
+ In my case I had to leave it for 3 hours (_sic!_) to be able to log in on
+ Hasee Q540S. It takes about a minute to boot over NFS on Dell L702X however.
 
 
 Resources
