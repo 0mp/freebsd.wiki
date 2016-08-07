@@ -153,7 +153,7 @@ The only important information for the sake of this tutorial are:
 3. Now let's get a copy of `pxeboot`.
 
  ```sh
- sudo cp /boot/pxeboot /usr/home/0mp/pxeboot
+ sudo cp /boot/pxeboot /usr/home/0mp/UFFIE/boot/pxeboot
  ```
 
 4. Test if everything is working fine. Run:
@@ -254,7 +254,7 @@ This part is covered in detail by [the oshogbo's tutorial] in the
 
 Here's a quick summary:
 
-1. Install `isc-dhcpd`.
+1. Install `isc-dhcpd`. For example: `pkg install isc-dhcp43-server`.
 2. Modify `/usr/local/etc/dhcpd.conf` to suit your needs. Here's mine
 configuration:
 
