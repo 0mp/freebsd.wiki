@@ -123,7 +123,7 @@ The only important information for the sake of this tutorial are:
  - The **MAC Address** is _08002722A964_.
  - The **Cabel Connected** option is checked.
 - When it comes to the **System** > **Motherboard** settings:
- - **Chipset* is set to _ICH9_.
+ - **Chipset** is set to _ICH9_.
 
 
 ## Set up TFTP server
