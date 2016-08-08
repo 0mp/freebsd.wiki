@@ -247,6 +247,7 @@ My **uffie** machines will be assigned the 192.168.56.103 IP address.
  ```
  autoboot_delay="3"
  beastie_disable="YES"
+ boot.nfsroot.options="nolockd,tcp"
  ```
 
  Add the following lines to `/usr/home/0mp/UFFIE/etc/rc.conf`:
@@ -329,8 +330,8 @@ Boot FreeBSD over NFS!
 3. Start the virtual machine to activate _vboxnet0_.
 
  This step is needed because DHCP probably failed to start since there had been
- no `vboxnet0` interface before a virtual machine was launched. Now, as 
- VirtualBox host-only network is up and running we want to restart the DHCP 
+ no `vboxnet0` interface before a virtual machine was launched. Now, as
+ VirtualBox host-only network is up and running we want to restart the DHCP
  server.
 
 3. Restart the DHCP server
@@ -388,6 +389,18 @@ FAQ
 
  In my case I had to leave it for 3 hours (_sic!_) to be able to log in on
  Hasee Q540S. It takes about a minute to boot over NFS on Dell L702X however.
+
+3. Why cannot I add a user on my virtual machine?
+
+ If you are getting an error similar to this one:
+
+ > passwd: could not lock the passwd file: Operation not supported
+
+ you might be missing `boot.nfsroot.options="nolockd,tcp"` from
+ the boot/loader.conf file of your NFS.
+
+ If it doesn't help then try to tinker with `rpc.lockd(8)` and `rpc.statd(8)`; I
+ stumbled upon them as I was looking for the soultion myself.
 
 
 Resources
