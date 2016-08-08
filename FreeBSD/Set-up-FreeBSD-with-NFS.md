@@ -203,7 +203,7 @@ Set up TFTP server
 Set up NFS server
 -----------------
 
-My **uffie** machines will be assigned the 192.168.56.103 IP address.
+My **uffie** machine will be assigned the 192.168.56.103 IP address.
 
 1. Add this line to the `/etc/exports` file:
 
