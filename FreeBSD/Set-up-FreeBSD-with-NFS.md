@@ -284,26 +284,26 @@ configuration:
 
  # Set the subnet and the mask values the same as in /etc/exports.
  subnet 192.168.56.0 netmask 255.255.255.0 {
-   authoritative;
-   use-host-decl-names on;
-   option subnet-mask 255.255.255.0;
-   option broadcast-address 192.168.56.255;
+     authoritative;
+     use-host-decl-names on;
+     option subnet-mask 255.255.255.0;
+     option broadcast-address 192.168.56.255;
 
-   host uffie {
-     hardware ethernet 08:00:27:22:A9:64;
+     host uffie {
+         hardware ethernet 08:00:27:22:A9:64;
 
-     # The fixed IP address assigned to the virtual machine.
-     fixed-address 192.168.56.103;
+         # The fixed IP address assigned to the virtual machine.
+         fixed-address 192.168.56.103;
 
-     # The path to the boot loader; it is relative to the root-path below.
-     filename "boot/pxeboot";
+         # The path to the boot loader; it is relative to the root-path below.
+         filename "boot/pxeboot";
 
-     # The IP address that provides the NFS.
-     next-server 192.168.56.1;
+         # The IP address that provides the NFS.
+         next-server 192.168.56.1;
 
-     # The path to the root directory over the NFS.
-     option root-path "/usr/home/0mp/UFFIE/";
-   }
+         # The path to the root directory over the NFS.
+         option root-path "/usr/home/0mp/UFFIE/";
+     }
  }
  ```
 
