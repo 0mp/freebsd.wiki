@@ -7,7 +7,7 @@ Steps
 =====
 
 Originally, I tried to configure NFS on Hasee Q540S (32-bit) but eventually I
-switched to a much faster Dell L702X (64-bit).
+switched to much faster Dell L702X (64-bit).
 
 Build FreeBSD from source
 -------------------------
