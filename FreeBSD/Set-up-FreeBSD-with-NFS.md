@@ -191,7 +191,9 @@ Set up TFTP server
 
  Now in type `get boot/pxeboot` in the tftp prompt. You should get a message similar to:
 
- > `Received 268289 bytes during 0.1 seconds in 526 blocks`
+ > ```
+ > Received 268289 bytes during 0.1 seconds in 526 blocks
+ > ```
 
  You've just downloaded a copy of `pxeboot` to the current folder - you should
  probably delete it. See FAQ if you've got `pxeboot` files scattered around the
@@ -381,7 +383,9 @@ FAQ
  working director when you do this. Hence the presence of those
  `pxeboot` files all over your system.
 
-2. The boot process might freeze when you see something similar to
+2. Why do the boot process freeze?
+
+ You might see something similar to
 
  > ```
  > NFS ROOT: 192.168.56.1:/usr/home/0mp/UFFIE/
@@ -390,17 +394,19 @@ FAQ
  In my case I had to leave it for 3 hours (_sic!_) to be able to log in on
  Hasee Q540S. It takes about a minute to boot over NFS on Dell L702X however.
 
-3. Why cannot I add a user on my virtual machine?
+3. Why can't I add a user on my virtual machine?
 
  If you are getting an error similar to this one:
 
+ > ```
  > passwd: could not lock the passwd file: Operation not supported
+ > ```
 
  you might be missing `boot.nfsroot.options="nolockd,tcp"` from
  the boot/loader.conf file of your NFS.
 
- If it doesn't help then try to tinker with `rpc.lockd(8)` and `rpc.statd(8)`; I
- stumbled upon them as I was looking for the soultion myself.
+ If it doesn't help then try to tinker with [`rpc.lockd(8)` and `rpc.statd(8)`; I
+ stumbled upon them as I was looking for the solution myself][2].
 
 
 Resources
@@ -408,8 +414,11 @@ Resources
 
 1. [How to find out the number of CPU's on FreeBSD?][1]
 2. [FreeBSD diskless on VirtualBox.][the oshogbo's tutorial]
-3. [FreeBSD Development for Smarties: The quest for a better kernel development environment.](https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf)
+3. [FreeBSD Development for Smarties: The quest for a better kernel development environment.]
 
 
 [1]: http://www.cyberciti.biz/faq/howto-find-out-freebsd-cpuinfo/
+[2]: https://lists.freebsd.org/pipermail/freebsd-fs/2008-December/005540.html
 [the oshogbo's tutorial]: http://oshogbo.vexillium.org/blog/28/
+[FreeBSD Development for Smarties: The quest for a better kernel development environment.]: https://www.bsdcan.org/2010/schedule/attachments/144_bsdcan2010_lstewart_smarties.pdf
+
