@@ -87,7 +87,7 @@ Usage
 
  These functions are used to set all the members of the structure
  to `VNOVAL` (except `va_type` which will be set to `VNON` defined
- in `sys/kern/vfs_subr.c` - see `vnode(9) for the list of all
+ in `sys/kern/vfs_subr.c` - see `vnode(9)` for the list of all
  the `vnode` types).
 
 Related
