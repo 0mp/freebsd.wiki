@@ -55,6 +55,7 @@ int function_b(void);
 ## Order
 
 ```c
+char[1024]
 struct linau_record
 uint64_t
 void *
