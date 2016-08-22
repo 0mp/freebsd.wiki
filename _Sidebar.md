@@ -8,6 +8,7 @@
 - [General notes.](./Linux-Audit)
 - [Notes on CentOS configuration.](./CentOS)
 - [Sample log files](./Linux-Audit-Log-Files)
+- [Sending logs over network](./Sending-logs-over-network.md)
 
 # man
 
