@@ -57,6 +57,7 @@ int function_b(void);
 ```c
 char[1024]
 struct linau_record
+uintmax_t
 uint64_t
 void *
 size_t

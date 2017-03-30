@@ -1,6 +1,7 @@
 ## Configuration
 
 * [Configuring and auditing Linux systems with Audit daemon.](http://linux-audit.com/configuring-and-auditing-linux-systems-with-audit-daemon/)
+* [Configure audisp-remote](http://www.networkworld.com/article/2224092/opensource-subnet/linux-auditing-101.html)
 
 ## Websites
 
