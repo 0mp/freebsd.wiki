@@ -113,6 +113,13 @@ Generally, never enter two newlines one after another like this:
 static void localfun(int a, int b);
 ```
 
+# `i++` vs `++i`
+
+Use `i++` only. Never use it like this:
+
+    while (str2[j] != '\0')
+	    str1[i++] = str2[j++]
+
 ---
 
 <sup>I use 8 spaces instead of tabs in this documentsince Markdown can
