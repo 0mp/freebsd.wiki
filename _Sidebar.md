@@ -1,6 +1,5 @@
 # FreeBSD
 
-- [Add a partition.](./Add-a-partition)
 - [Set up FreeBSD with NFS.](./Set-up-FreeBSD-with-NFS)
 
 # Linux Audit
